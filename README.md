@@ -1,8 +1,8 @@
 # CineLearn
 
-CineLearn is a system for making personalized teaching videos with an open-source LLM running on one GPU. The aim is that a learner names a topic and gets an animated, narrated video that suits their level and interests.
+CineLearn is a system for making personalized teaching videos. The aim is that a learner names a topic and gets an animated, narrated video that suits their level and interests.
 
-This first phase covers one domain, data structures and algorithms (DSA), because the videos are built from a library of drawing parts (arrays, pointers, trees, graphs) and DSA topics share a small set of such structures. You give it a DSA topic such as "Binary Search" and it returns a video with animations, a voice and subtitles. Personalization is the next step (see [Next phase](#next-phase)).
+This first phase covers one domain, data structures and algorithms (DSA), because the videos are built from a library of drawing parts (arrays, pointers, trees, graphs) and DSA topics share a small set of such structures. You give it a DSA topic such as "Binary Search" and it returns a video with animations, a voice and subtitles.
 
 It is my B.Tech project at IIT Bhubaneswar, supervised by Dr. Shreya Ghosh and Dr. Abhik Jana.
 
@@ -145,7 +145,21 @@ A small example of how the pieces fit, for Binary Search looking for 7:
 
 We made videos for 100 DSA topics (arrays, searching and sorting, stacks and queues, trees, heaps, graphs, hashing, dynamic programming, greedy) with Qwen3 8B, 14B and 32B. Each topic was also made by the same model without the library ("No library": one Manim script from one prompt, with 2 repair tries, narration written as `# SAY:` comments). That is 600 videos in all, with no paid API.
 
-Grading uses TEA's five scores (accuracy and depth, logical flow, visual relevance, element layout, visual consistency), each 0, 0.25, 0.5, 0.75 or 1. An LLM judge scored each video from 12 frames and the narration text, and the overall score is the geometric mean of the five. A topic with no video counts as 0.
+### How the videos are graded
+
+We use the five scores from TheoremExplainAgent (TEA). An LLM judge grades every video, as in the TEA paper. It gets two things: the narration text (the subtitles for CineLearn, the `# SAY:` lines for No library) and 12 frames spread evenly over the whole video. It grades the video as a student would see it, so nothing that is only in the plan or the code earns credit.
+
+| Score | 1 means | 0.5 means | 0 means |
+|---|---|---|---|
+| Accuracy and depth | everything said and shown is correct, the algorithm runs fully on a real example, each step's reason is explained, complexity is given | mostly right but shallow, or one real mistake | wrong algorithm, wrong result, or almost no content |
+| Logical flow | idea, then the example step by step, then a summary, with no repetition | can be followed, but jumps or repeats | no clear order |
+| Visual relevance | the picture shows what the voice is explaining at that moment | partly matches; some frames are only text | visuals unrelated to the topic |
+| Element layout | nothing overlaps or is cut off, text is readable | some overlap or crowding | frequent overlap or cut-off text |
+| Visual consistency | same colours, positions and fonts throughout, smooth changes, no blank frames | some jumps or a few blank frames | messy or mostly blank |
+
+Each score is 0, 0.25, 0.5, 0.75 or 1, and the judge writes a one-line reason for each. The overall score is the geometric mean of the five, so a 0 on any one of them makes the overall 0. A topic with no video (plan failed or no scene rendered) gets 0 on everything. If some scenes are missing, the judge grades what is there, and the missing parts lower accuracy and flow.
+
+### Scores
 
 | Model | System | Overall | Videos made | Overall of videos made | Median length |
 |---|---|---|---|---|---|

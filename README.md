@@ -39,13 +39,13 @@ Even these have flaws. The Prim video, for example, leaves two edges out of the 
 | Checking Anagrams | Qwen3-14B | 0.29 | The count array stays all zeros in every frame, and the voice repeats "initialized to zeros" seven times. | [watch](https://drive.google.com/file/d/1HkJ8efmDnMo1YruOMO6Urs6Zh6TN_u5k/view) |
 | Sieve of Eratosthenes | Qwen3-8B | 0.33 | Only the complexity scene rendered. It writes counts into the sieve cells, `p` stays at 2 and no primes are marked. | [watch](https://drive.google.com/file/d/1c-35tY658p8ehBifiL_sTL_xXm_L9UjW/view) |
 | Kruskal's Minimum Spanning Tree | Qwen3-14B | 0.29 | Only 1 of 5 scenes passed the checks: a single-node edge case with no graph and no edges. | [watch](https://drive.google.com/file/d/19sA5r6lPDvDihbAdU3M1Ow8u95GKhc4B/view) |
-| Min-Heap Insertion | Qwen3-32B | 0.33 | Only 1 of 4 scenes passed (25 s). The one run it shows is right, but there is no intro and no heap property. | [watch](https://drive.google.com/file/d/1sWkpNOlcGzQc9M24FJHF40HDxufvIz3W/view) |
+| Min-Heap Insertion | Qwen3-32B | 0.33 | Only 1 of 4 scenes passed. The array result is right, but the tree drawing is broken, and there is no intro and no heap property. | [watch](https://drive.google.com/file/d/1sWkpNOlcGzQc9M24FJHF40HDxufvIz3W/view) |
 
 These show the main weakness: a scene that fails its checks three times is cut, so a video can lose most of its scenes. When the plan itself fails three times there is no video at all (15 of 100 topics at 32B).
 
 ### The same topic without the library
 
-[House Robber by Qwen3-32B with no library](https://drive.google.com/file/d/14jb3q2YxSuNzEs2BhikH2QJeoKg9PfcM/view) (score 0.38). The model wrote one Manim script from one prompt. It is 0:35 long, silent, and the title covers the house values. Compare it with video 13 above, made by the same model.
+[House Robber by Qwen3-32B with no library](https://drive.google.com/file/d/14jb3q2YxSuNzEs2BhikH2QJeoKg9PfcM/view) (score 0.38). The model wrote one Manim script from one prompt. It is silent, and the title covers the house values. Compare it with video 13 above, made by the same model.
 
 | CineLearn (0.79) | No library (0.38) |
 |---|---|
@@ -139,7 +139,7 @@ A small example of how the pieces fit, for Binary Search looking for 7:
 | Trace | `step 1: low=0, high=4, mid=2` |
 | Scene code | `row.point(name="mid", i=2)` with the sentence "mid is 2" |
 | Checks | 2 is in the trace, so the sentence passes |
-| Render | 2 min 15 s, with voice |
+| Render | the video, with animations and voice |
 
 ## Results
 
@@ -166,13 +166,13 @@ Each score is 0, 0.25, 0.5, 0.75 or 1, and the judge writes a one-line reason fo
 | 32B | CineLearn | **0.56** | 85 | **0.66** | 2:15 |
 | 32B | No library | 0.44 | 95 | 0.46 | 0:35 |
 | 14B | CineLearn | 0.33 | 59 | **0.56** | 2:15 |
-| 14B | No library | **0.38** | 86 | 0.44 | 0:32 |
+| 14B | No library | **0.38** | 87 | 0.44 | 0:32 |
 | 8B | CineLearn | **0.41** | 72 | **0.58** | 1:54 |
 | 8B | No library | 0.14 | 65 | 0.21 | 0:28 |
 
 * At 32B, CineLearn scores 0.56 against 0.44 and is better on 75 of the 100 topics.
 * Layout gains the most: 0.59 against 0.37 at 32B. Without the library, layout falls to 0.13 at 8B, while CineLearn stays at 0.50.
-* At 14B CineLearn loses overall only because fewer topics got a video (59 against 86): on 25 of the 41 topics without a video, the plan failed all 3 tries.
+* At 14B CineLearn loses overall only because fewer topics got a video (59 against 87): on 25 of the 41 topics without a video, the plan failed all 3 tries.
 * No library still scores 0.44 at 32B because its videos are short and silent and the grader sees 12 frames and the text, not length. One short file almost always renders, so it makes more videos, while CineLearn stops after 3 failed tries.
 
 The full tables are in [`results/final_tables.md`](results/final_tables.md), and every grade, with the grader's note, is in [`results/grades.jsonl`](results/grades.jsonl). In run names, `s100` is CineLearn and `bl100` is No library, `q32`, `q14` and `q8` are the model sizes, and `p1` to `p3` are the three parts each set of 100 topics was run in.

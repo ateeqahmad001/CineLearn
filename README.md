@@ -1,8 +1,10 @@
 # CineLearn
 
-CineLearn makes narrated teaching videos for data structures and algorithms (DSA) topics with an open-source LLM running on one GPU. You give it a topic name such as "Binary Search" and it returns a video with animations, a voice and subtitles.
+CineLearn is a system for making personalized teaching videos with an open-source LLM running on one GPU. The aim is that a learner names a topic and gets an animated, narrated video that suits their level and interests.
 
-It is my B.Tech project (phase 1) at IIT Bhubaneswar, supervised by Dr. Shreya Ghosh and Dr. Abhik Jana.
+This first phase covers one domain, data structures and algorithms (DSA), because the videos are built from a library of drawing parts (arrays, pointers, trees, graphs) and DSA topics share a small set of such structures. You give it a DSA topic such as "Binary Search" and it returns a video with animations, a voice and subtitles. Personalization is the next step (see [Next phase](#next-phase)).
+
+It is my B.Tech project at IIT Bhubaneswar, supervised by Dr. Shreya Ghosh and Dr. Abhik Jana.
 
 ## Sample videos
 

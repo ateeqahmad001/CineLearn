@@ -1,0 +1,40 @@
+{
+  "n": 1,
+  "title": "Why sorted order helps",
+  "layout": "stack",
+  "components": [
+    {"id": "arr", "type": "ArrayRow", "slot": "top", "args": {"values": "$run.found.input.array", "show_indices": true}},
+    {"id": "notes", "type": "Bullets", "slot": "bottom", "args": {"items": [
+      "Goal: find where 11 is",
+      "Linear search: check one by one",
+      "Binary search: use the order to skip half"
+    ]}}
+  ],
+  "steps": [
+    {"narration": "Here are eight numbers, sorted from smallest to largest.", "show": ["arr", "notes"]},
+    {"narration": "Our goal is to find the position of the number 11 in this list.",
+     "ops": [{"on": "notes", "do": "reveal", "args": {"i": 0}}]},
+    {"narration": "Linear search checks the numbers one by one from the left. It needs six comparisons to reach 11.",
+     "ops": [
+       {"on": "notes", "do": "reveal", "args": {"i": 1}},
+       {"on": "arr", "do": "set_state", "args": {"i": 0, "state": "visited"}},
+       {"on": "arr", "do": "set_state", "args": {"i": 1, "state": "visited"}},
+       {"on": "arr", "do": "set_state", "args": {"i": 2, "state": "visited"}},
+       {"on": "arr", "do": "set_state", "args": {"i": 3, "state": "visited"}},
+       {"on": "arr", "do": "set_state", "args": {"i": 4, "state": "visited"}},
+       {"on": "arr", "do": "set_state", "args": {"i": 5, "state": "found"}}
+     ]},
+    {"narration": "Because the list is sorted, we can do much better.",
+     "ops": [
+       {"on": "arr", "do": "set_range_state", "args": {"lo": 0, "hi": 7, "state": "default"}},
+       {"on": "notes", "do": "reveal", "args": {"i": 2}}
+     ]},
+    {"narration": "Compare 11 with a middle value, 7. Since 11 is larger, and everything left of 7 is smaller still, the whole left half can be skipped.",
+     "ops": [
+       {"on": "arr", "do": "set_state", "args": {"i": 3, "state": "compare"}},
+       {"on": "arr", "do": "set_range_state", "args": {"lo": 0, "hi": 3, "state": "discarded"}}
+     ]},
+    {"narration": "One comparison removed half of the list. Binary search simply repeats this step.",
+     "ops": [{"on": "arr", "do": "set_range_state", "args": {"lo": 4, "hi": 7, "state": "active"}}]}
+  ]
+}

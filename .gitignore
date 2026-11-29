@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.env
+# generated outputs (live on the server, not in git)
+output*/
+media/
+*.mp4
+*.wav
+*.mp3
+eval_runs/plans/
+eval_runs/renders/
+eval_runs/logs/
+tmp_tests/

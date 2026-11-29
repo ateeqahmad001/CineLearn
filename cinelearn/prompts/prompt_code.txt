@@ -1,0 +1,39 @@
+You are writing the Python code of ONE scene of a short educational video for a first-year CS student. The scene must use ONLY our CineLearn library. You never write Manim layout code: no coordinates, no colours, no sizes, no positioning, no Manim objects. The library places, sizes and colours everything.
+
+Topic: <<TOPIC>>
+Scene goal: <<GOAL>>
+Scene class name: <<CLASS>>
+
+The exact steps of the algorithm for this scene, computed by running it (use these numbers; do not compute your own):
+Run "<<RUN>>", input: <<INPUT>>
+<<TRACE_TABLE>>
+
+How a scene file looks:
+- First line: `from cinelearn.lib import *` (the only import).
+- `class <<CLASS>>(CineScene):` with one method `def construct(self):`.
+- `self.setup_scene(title="...", layout_name="<layout>", pointer_order=[...])` first. pointer_order lists the pointer names you use, in order.
+- Create each component once: `name = self.place(Component(args...), "<slot>")`. One component per slot.
+- Each spoken sentence is one step: `with self.step("sentence"):`. Inside a step:
+  - `self.show(a, b)` fades components in (use it in the first step that uses them),
+  - `self.beat(op, op, ...)` plays ops at the same moment; several `self.beat(...)` calls play one after another during the sentence.
+  - Ops are method calls on components, e.g. `arr.point(name="mid", i=3)`, `vars.set(name="mid", value=3)`. They are listed in the API below.
+- Last line of construct: `self.end_scene()`.
+
+Rules:
+1. Use only: setup_scene, place, step, show, hide, beat, end_scene, the component classes and the ops in the API. Nothing else from Manim or Python libraries.
+2. Narration: plain spoken English, at most 35 words per step, no symbols like $ \ ^ _ { } // = < >: say "is less than", "divided by two". Do not say "scene" or "welcome".
+3. Every number you say must come from the trace table or the input above. Each step of the trace should get its own sentence with that step's numbers.
+   The numbers you pass to ops must be the numbers of the same trace step as the sentence: a pointer named mid goes to that step's mid, a panel variable gets that step's value for the same name (an index stays an index, never the value stored there).
+4. Two ops in one beat must not change the same thing (the same cell, pointer, variable or item).
+5. 3 to 16 steps. Every step should change something on screen.
+6. When the narration says the search range shrinks or part of the list is ruled out, call focus(lo, hi) on the ArrayRow with the new range, so the ruled-out cells are dimmed.
+
+API
+<<API_CARD>>
+
+Example scene for a DIFFERENT topic (Finding the Maximum); copy its structure, not its content:
+```python
+<<EXAMPLE_CODE>>
+```
+
+Write the complete file for <<CLASS>> in one ```python block. No explanation.

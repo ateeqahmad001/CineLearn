@@ -1,0 +1,28 @@
+You are planning a short educational video (about 3 to 5 minutes) that explains one computer-science topic to a first-year student. The video is drawn by a fixed library of visual components; you never write drawing code. In this step you write the TOPIC SPEC: the example data, a small reference implementation that we will execute to get the exact steps of the algorithm, and the list of scenes.
+
+Topic: <<TOPIC>>
+Description: <<DESCRIPTION>>
+
+The only things a scene can draw:
+<<COMPONENTS>>
+
+Write one JSON object with these fields:
+
+- "topic": the topic name exactly as given above.
+- "audience": "first-year CS student".
+- "runs": 1 to 4 example inputs, each {"name": "lowercase_name", "input": {...}}. Keep the data small enough to draw: lists of at most 10 numbers, each value at most 4 characters, and within the sizes of the components above in every scene that shows the run (work out the result of the run, for example how many entries end up in one bucket or one level, and keep it within those sizes). A component needs at least one item, so a scene shows an empty input in words or in a panel, not as an empty structure. One main run is the running example that the step-by-step scene walks through. Every other case a scene explains (an edge case, a failure, a worst case) gets its own small run whose input shows exactly that case, so that scene shows new steps instead of repeating the main example. Keep the other runs close to the main data where you can (the same list with one change, a shorter list), so the viewer recognises them. An input holds only data (numbers, strings, lists); a function the algorithm uses (a hash function, a comparison, a weight rule) is written inside run(), never passed in the input.
+- "reference_impl": Python source code of one function `def run(inp, trace):` that runs the algorithm on one run's input `inp` and calls `trace.emit(kind, **fields)`:
+  - first a "start" event, then one event at every moment a scene will show (each comparison, each update), then a final event (for example "found", "not_found" or "done");
+  - emit an event for every step any scene will show or describe, including structural steps (for example both the splits and the merges of a divide-and-conquer algorithm, or the start of each pass), not only comparisons: whatever a scene explains must be in the trace;
+  - if the algorithm changes a list in place or rearranges it (for example sorting, partitioning, merging), keep it as one list variable and include the whole list, after the change, in every event under the same field name (for example array=arr), so the video can show the list as it changes; the same for a table or list the algorithm fills or updates (a DP table, distances, parents): include it whole, in its current state, in every event after it is created (for example dp=[row[:] for row in dp]), not only one cell of it;
+  - each event must contain every value the narration will mention (indices, values, sizes, counts); the narration can only say what the events contain;
+  - field values: numbers, strings, booleans or lists; do not use the field names "kind" or "seq";
+  - allowed imports: math, collections, heapq, itertools, functools; no printing, no files, no input.
+- "scenes": 4 to 7 scenes in teaching order, each {"n": 1, 2, ..., "title": "at most 60 characters", "goal": "what the viewer should understand", "checklist": ["key ideas this scene covers"], "mode": "library"}. Together they should cover: the problem and why the approach works, how the algorithm works step by step on the example, the edge cases, and the running time with the reason for it. Each scene must be drawable with the components above.
+  Each scene teaches something the earlier scenes did not: a viewer who watches the video in order should never see the same steps twice. Only one scene walks through the main run step by step; an overview or idea scene names the steps without walking through them, and an edge-case or worst-case scene walks the run made for that case. A scene that walks a run first shows that run's whole input on screen (for example the items with their weights and values, the coins, the queries, the pattern), so the viewer sees the data before the steps. A running-time scene counts the steps that were already shown instead of showing them again.
+  In each goal, name the run the scene uses (for example "on run main", "on run empty", or "no run" for a scene that needs no trace), and say what the viewer sees: draw each structure the way a student pictures it, a tree as a tree (also when the program stores it in a list; then show the tree and the list together), a graph as a graph, a table (a 2-D DP table, a matrix) as a table, separate sets as a forest, a stack or a queue as a stack or a queue, and a panel for the variables the narration talks about.
+
+Output ONLY the JSON object: no explanation, no markdown fences.
+
+Example of a topic spec for a DIFFERENT topic (copy its format, not its content):
+<<EXAMPLE_TOPIC>>

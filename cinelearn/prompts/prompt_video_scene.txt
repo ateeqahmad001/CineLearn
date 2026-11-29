@@ -1,0 +1,48 @@
+You are writing the Python code of ONE scene of a short educational video for a first-year CS student. The scene must use ONLY our CineLearn library. You never write Manim layout code: no coordinates, no colours, no sizes, no positioning, no Manim objects. The library places, sizes and colours everything.
+
+Topic: <<TOPIC>>
+All scenes of the video (for context; you write only scene <<N>>):
+<<SCENE_LIST>>
+
+Write scene <<N>>: <<SCENE_TITLE>>
+Goal: <<SCENE_GOAL>>
+Key ideas: <<SCENE_CHECKLIST>>
+Scene class name: <<CLASS>>
+
+The exact steps of the algorithm, computed by running it on each example input (use these numbers; do not compute your own). Use the run that fits this scene's goal; a scene without a trace (for example an introduction or the running time) may use only the input data.
+<<RUNS>>
+
+How a scene file looks:
+- First line: `from cinelearn.lib import *` (the only import).
+- `class <<CLASS>>(CineScene):` with one method `def construct(self):`.
+- `self.setup_scene(title="...", pointer_order=[...])` first. pointer_order lists the pointer names you use, in order.
+- Then create every component the scene uses, once each, before the first step: `name = self.place(Component(args...))`. The library arranges them on the screen; you never choose positions.
+- Each spoken sentence is one step: `with self.step("sentence"):`. Inside a step:
+  - `self.show(a, b)` fades components in (use it in the first step that uses them),
+  - `self.beat(op, op, ...)` plays ops at the same moment; several `self.beat(...)` calls play one after another during the sentence.
+  - Ops are method calls on components, e.g. `arr.point(name="mid", i=3)`, `vars.set(name="mid", value=3)`. They are listed in the API below.
+- Last line of construct: `self.end_scene()`.
+
+Rules:
+1. Use only: setup_scene, place, step, show, hide, beat, end_scene, the component classes and the ops in the API. Nothing else from Manim or Python libraries.
+2. Narration: plain spoken English, at most 35 words per step, no symbols like $ \ ^ _ { } // = < >: say "is less than", "divided by two". Do not say "scene" or "welcome".
+3. Every number you say must come from the trace tables or the inputs above. Each step of the trace you show should get its own sentence with that step's numbers.
+   The numbers you pass to ops must be the numbers of the same trace step as the sentence: a pointer named mid goes to that step's mid, a panel variable gets that step's value for the same name (an index stays an index, never the value stored there).
+4. Two ops in one beat must not change the same thing (the same cell, pointer, variable or item).
+5. 3 to 16 steps. Every step should change something on screen.
+6. When the narration says the search range shrinks or part of the list is ruled out, call focus(lo, hi) on the ArrayRow with the new range, so the ruled-out cells are dimmed.
+7. Values must really move. When a list in the trace changes in a step (a value is copied, shifted, swapped or written back), the ArrayRow that shows that list must show the new values by the end of that step: use copy_value (a value goes to another cell or another row, like a[j] = a[i]), swap, or set_value. Changing colours does not move values. For a temporary or output list, place a second ArrayRow with empty cells ("") and copy_value into it.
+8. Formula takes LaTeX math without $ signs, e.g. Formula(latex=r"\text{comparisons} = n - 1").
+9. Show the input of the run you walk on screen, not only in the narration: each list, table or string of the input as a component (an ArrayRow with a label, a GridView for a list of pairs or a table, a Bullets or VarPanel line), shown in the first step that uses it.
+10. A comparison or a calculation you say must be true for its numbers ("5 is less than 7", "4 divided by 2 is 2"); take both numbers from the same trace step.
+11. Say why, not only what. When a step makes a choice (which way to go, whether a value is updated, which element is taken, why a cell becomes true), the sentence gives the reason with that step's numbers, e.g. "8 is greater than 5, so we search the right half", not only "we search the right half".
+
+API
+<<API_CARD>>
+
+Example scene for a DIFFERENT topic (Finding the Maximum); copy its structure, not its content:
+```python
+<<EXAMPLE_CODE>>
+```
+
+Write the complete file for <<CLASS>> in one ```python block. No explanation.

@@ -1,0 +1,45 @@
+{
+  "n": 4,
+  "title": "When the target is missing",
+  "layout": "main_side",
+  "components": [
+    {"id": "arr", "type": "ArrayRow", "slot": "main", "args": {"values": "$run.not_found.input.array", "show_indices": true, "pointers": ["low", "high", "mid"]}},
+    {"id": "vars", "type": "VarPanel", "slot": "side", "args": {"names": ["target", "low", "high", "mid"]}}
+  ],
+  "steps": [
+    {"narration": "Now we search the same list for 4, which is not in it. Watch what happens to low and high.", "show": ["arr", "vars"]},
+    {"walk": {"run": "not_found"}, "cases": {
+      "start": {"narration": "Again low starts at [[low]] and high at [[high]].",
+        "ops": [
+          {"on": "vars", "do": "set", "args": {"name": "target", "value": "[[target]]"}},
+          {"on": "arr", "do": "point", "args": {"name": "low", "i": "[[low]]"}},
+          {"on": "vars", "do": "set", "args": {"name": "low", "value": "[[low]]"}, "with_prev": true},
+          {"on": "arr", "do": "point", "args": {"name": "high", "i": "[[high]]"}},
+          {"on": "vars", "do": "set", "args": {"name": "high", "value": "[[high]]"}, "with_prev": true}
+        ]},
+      "probe": {"narration": "Mid is [[mid]], holding [[value]].",
+        "ops": [
+          {"on": "arr", "do": "point", "args": {"name": "mid", "i": "[[mid]]"}},
+          {"on": "vars", "do": "set", "args": {"name": "mid", "value": "[[mid]]"}, "with_prev": true},
+          {"on": "arr", "do": "set_state", "args": {"i": "[[mid]]", "state": "compare"}}
+        ]},
+      "go_right": {"narration": "[[value]] is less than [[target]], so low moves to [[low]].",
+        "ops": [
+          {"on": "arr", "do": "focus", "args": {"lo": "[[low]]", "hi": "[[high]]"}},
+          {"on": "arr", "do": "point", "args": {"name": "low", "i": "[[low]]"}},
+          {"on": "vars", "do": "set", "args": {"name": "low", "value": "[[low]]"}, "with_prev": true}
+        ]},
+      "go_left": {"narration": "[[value]] is greater than [[target]], so high moves to [[high]].",
+        "ops": [
+          {"on": "arr", "do": "focus", "args": {"lo": "[[low]]", "hi": "[[high]]"}},
+          {"on": "arr", "do": "point", "args": {"name": "high", "i": "[[high]]"}},
+          {"on": "vars", "do": "set", "args": {"name": "high", "value": "[[high]]"}, "with_prev": true}
+        ]},
+      "not_found": {"narration": "Now low is [[low]] and high is [[high]]. Low has passed high, so no cells are left, and [[target]] is not in the list. That took [[comparisons]] comparisons.",
+        "ops": [
+          {"on": "vars", "do": "set_state", "args": {"name": "low", "state": "error"}},
+          {"on": "vars", "do": "set_state", "args": {"name": "high", "state": "error"}, "with_prev": true}
+        ]}
+    }}
+  ]
+}

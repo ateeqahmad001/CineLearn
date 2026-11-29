@@ -1,0 +1,176 @@
+{
+  "n": 2,
+  "title": "Scanning with a running best",
+  "layout": "main_side2",
+  "components": [
+    {
+      "id": "arr",
+      "type": "ArrayRow",
+      "slot": "main",
+      "args": {
+        "values": "$run.main.input.array",
+        "show_indices": true,
+        "pointers": [
+          "i",
+          "best"
+        ]
+      }
+    },
+    {
+      "id": "vars",
+      "type": "VarPanel",
+      "slot": "side_top",
+      "args": {
+        "names": [
+          "i",
+          "best"
+        ]
+      }
+    },
+    {
+      "id": "rule",
+      "type": "Formula",
+      "slot": "side_bottom",
+      "args": {
+        "latex": "\\text{best} = \\max(\\text{best}, a_i)"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "narration": "We scan the list once from left to right, remembering the largest value seen so far.",
+      "show": [
+        "arr",
+        "vars",
+        "rule"
+      ]
+    },
+    {
+      "walk": {
+        "run": "main"
+      },
+      "cases": {
+        "start": {
+          "narration": "At first the best is simply the first value, [[best]].",
+          "ops": [
+            {
+              "on": "arr",
+              "do": "point",
+              "args": {
+                "name": "best",
+                "i": "[[best_index]]"
+              }
+            },
+            {
+              "on": "vars",
+              "do": "set",
+              "args": {
+                "name": "best",
+                "value": "[[best]]"
+              },
+              "with_prev": true
+            }
+          ]
+        },
+        "new_best": {
+          "narration": "[[value]] is larger than the best so far, so it becomes the new best.",
+          "ops": [
+            {
+              "on": "arr",
+              "do": "point",
+              "args": {
+                "name": "i",
+                "i": "[[i]]"
+              }
+            },
+            {
+              "on": "vars",
+              "do": "set",
+              "args": {
+                "name": "i",
+                "value": "[[i]]"
+              },
+              "with_prev": true
+            },
+            {
+              "on": "arr",
+              "do": "point",
+              "args": {
+                "name": "best",
+                "i": "[[i]]"
+              }
+            },
+            {
+              "on": "vars",
+              "do": "set",
+              "args": {
+                "name": "best",
+                "value": "[[best]]"
+              },
+              "with_prev": true
+            }
+          ]
+        },
+        "keep": {
+          "narration": "[[value]] is not larger than [[best]], so the best stays where it is.",
+          "ops": [
+            {
+              "on": "arr",
+              "do": "point",
+              "args": {
+                "name": "i",
+                "i": "[[i]]"
+              }
+            },
+            {
+              "on": "vars",
+              "do": "set",
+              "args": {
+                "name": "i",
+                "value": "[[i]]"
+              },
+              "with_prev": true
+            },
+            {
+              "on": "arr",
+              "do": "set_state",
+              "args": {
+                "i": "[[i]]",
+                "state": "visited"
+              }
+            }
+          ]
+        },
+        "done": {
+          "narration": "The scan is over. The maximum is [[best]] at index [[best_index]], found with [[comparisons]] comparisons.",
+          "ops": [
+            {
+              "on": "arr",
+              "do": "set_state",
+              "args": {
+                "i": "[[best_index]]",
+                "state": "found"
+              }
+            },
+            {
+              "on": "vars",
+              "do": "set_state",
+              "args": {
+                "name": "best",
+                "state": "found"
+              },
+              "with_prev": true
+            },
+            {
+              "on": "rule",
+              "do": "transform_to",
+              "args": {
+                "latex": "\\text{max} = [[best]]"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

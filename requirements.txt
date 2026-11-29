@@ -1,0 +1,12 @@
+manim==0.18.1
+manim-voiceover
+manimpango
+kokoro-onnx
+ffmpeg-python
+numpy
+scipy
+networkx
+pydantic
+python-dotenv
+requests
+tqdm

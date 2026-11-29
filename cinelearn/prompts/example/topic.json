@@ -1,0 +1,16 @@
+{
+  "topic": "Finding the Maximum",
+  "audience": "first-year CS student",
+  "runs": [
+    {"name": "main", "input": {"array": [4, 9, 2, 7, 5]}},
+    {"name": "ties", "input": {"array": [4, 9, 2, 9]}},
+    {"name": "one_element", "input": {"array": [7]}}
+  ],
+  "reference_impl": "def run(inp, trace):\n    a = inp['array']\n    best, best_index = a[0], 0\n    trace.emit('start', best=best, best_index=0, n=len(a))\n    for i in range(1, len(a)):\n        if a[i] > best:\n            best, best_index = a[i], i\n            trace.emit('new_best', i=i, value=a[i], best=best)\n        else:\n            trace.emit('keep', i=i, value=a[i], best=best)\n    trace.emit('done', best=best, best_index=best_index, comparisons=len(a) - 1)\n",
+  "scenes": [
+    {"n": 1, "title": "The problem: the largest value", "goal": "no run: what the maximum is and why every value must be looked at; the list of run main as an array row and the idea in bullets", "checklist": ["problem statement", "every element must be checked"], "mode": "library"},
+    {"n": 2, "title": "Scanning with a running best", "goal": "on run main: one pass that keeps the best value seen so far; an array row with a pointer i and a panel with best", "checklist": ["running best", "full trace on the example"], "mode": "library"},
+    {"n": 3, "title": "Ties and a one-element list", "goal": "on runs ties and one_element: an equal value does not replace the best; one element is its own maximum; an array row and a panel with best", "checklist": ["edge cases"], "mode": "library"},
+    {"n": 4, "title": "Why it takes n - 1 comparisons", "goal": "no run: count the comparisons of run main (one per remaining element), O of n time; a formula and a panel with n and comparisons", "checklist": ["n - 1 comparisons", "O(n)"], "mode": "library"}
+  ]
+}

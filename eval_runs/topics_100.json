@@ -1,0 +1,402 @@
+[
+ {
+  "theorem": "Binary Search",
+  "description": "Searching a sorted array by repeatedly comparing the target with the middle element and discarding half of the remaining range, using low, high and mid indices, giving O(log n) time."
+ },
+ {
+  "theorem": "Breadth-First Search",
+  "description": "Graph traversal that visits vertices level by level from a source using a FIFO queue and a visited set; finds shortest paths (fewest edges) in unweighted graphs in O(V+E) time."
+ },
+ {
+  "theorem": "Merge Sort",
+  "description": "Divide-and-conquer sorting that recursively splits an array into halves down to single elements and merges sorted halves with two pointers, running in O(n log n) time with O(n) extra space."
+ },
+ {
+  "theorem": "Hash Table with Separate Chaining",
+  "description": "A hash function maps keys to bucket indices; colliding keys are stored in a list per bucket. Covers insert and search, load factor alpha = n/m, average O(1 + alpha) and worst case O(n)."
+ },
+ {
+  "theorem": "Union-Find with Path Compression",
+  "description": "A disjoint-set structure that keeps a parent array: find follows parent links up to the root of a set, union links the root of one set under the root of the other, and path compression points every node on a find path straight at the root so later finds are fast. Used to tell whether two elements are in the same group. Nearly constant amortized time per operation."
+ },
+ {
+  "theorem": "Trie Insertion and Search",
+  "description": "A prefix tree for a set of words: each edge is one letter, a path from the root spells a prefix, and a node is marked when a whole word ends there. Inserting walks the letters and creates missing nodes; searching walks the letters and checks the end mark, so a word that is only a prefix is not found. O(L) time for a word of length L."
+ },
+ {
+  "theorem": "Sliding Window Maximum Sum of k Elements",
+  "description": "Finding the largest sum of k consecutive elements of an array: compute the sum of the first window, then slide the window one step at a time by adding the element that enters on the right and subtracting the element that leaves on the left, keeping the best sum. O(n) time instead of O(n*k)."
+ },
+ {
+  "theorem": "0/1 Knapsack with Dynamic Programming",
+  "description": "Choosing items, each with a weight and a value and each used at most once, to get the largest total value within a weight capacity. A table dp[i][w] holds the best value using the first i items with capacity w: either skip item i or take it if it fits (value plus dp[i-1][w - weight]). The answer is dp[n][W]. O(n*W) time."
+ },
+ {
+  "theorem": "KMP Prefix Function",
+  "description": "The failure table of the Knuth-Morris-Pratt string-matching algorithm: for every position i of a pattern, the length of the longest proper prefix of pattern[0..i] that is also a suffix of it. Computed left to right with two indices: on a match the length grows by one, on a mismatch it falls back to the table value of the previous length instead of restarting. O(m) time."
+ },
+ {
+  "theorem": "Prim's Minimum Spanning Tree",
+  "description": "Building a minimum spanning tree of a connected weighted undirected graph by growing one tree from a start vertex: at each step add the cheapest edge that joins a tree vertex to a vertex outside the tree, until every vertex is in the tree. The chosen edges connect all vertices with the smallest total weight. O(E log V) with a priority queue."
+ },
+ {
+  "theorem": "Coin Change: Minimum Number of Coins",
+  "description": "Finding the fewest coins that add up to an amount, with an unlimited supply of each coin value, using dynamic programming: dp[0] = 0 and dp[a] is one plus the smallest dp[a - c] over coins c that fit; an amount that cannot be made stays infinite. Greedy choice can fail for some coin systems, the table does not. O(amount * number of coins) time."
+ },
+ {
+  "theorem": "Activity Selection with a Greedy Choice",
+  "description": "Choosing the largest number of activities that do not overlap, each with a start and finish time: sort the activities by finish time, take the first one, then repeatedly take the next activity whose start is at least the finish time of the last one taken. Choosing the earliest finish leaves the most room for the rest. O(n log n) time for the sort."
+ },
+ {
+  "theorem": "Counting Set Bits with Brian Kernighan's Trick",
+  "description": "Counting the 1 bits in the binary form of a non-negative integer: n & (n - 1) clears the lowest set bit of n, so repeat it and count the steps until n becomes 0. The loop runs once per set bit, not once per bit position. O(number of set bits) time."
+ },
+ {
+  "theorem": "Next Greater Element with a Monotonic Stack",
+  "description": "For every element of an array, finding the first element to its right that is larger, or -1 if there is none. Scan left to right with a stack of indices still waiting for an answer, kept in decreasing order of value: the current element pops every smaller element and is their answer, then it is pushed. Each index is pushed and popped once, so O(n) time."
+ },
+ {
+  "theorem": "Prefix Sums for Range Sum Queries",
+  "description": "Answering many questions of the form 'sum of the elements from index l to r' quickly: build a prefix array where prefix[i] is the sum of the first i elements, then each query is prefix[r + 1] - prefix[l]. Building takes O(n) once, each query takes O(1) instead of O(r - l)."
+ },
+ {
+  "theorem": "Heap Sort",
+  "description": "Sort an array by first building a max-heap inside it (sift down every internal node from the last one to the root), then repeatedly swapping the root (the largest value) with the last element of the heap, shrinking the heap by one and sifting the new root down. In place, O(n log n) time in every case."
+ },
+ {
+  "theorem": "Edit Distance with Dynamic Programming",
+  "description": "The minimum number of single-character insertions, deletions and substitutions that turn one string into another. A table d[i][j] holds the distance between the first i characters of one string and the first j of the other; each cell is the smallest of the cell above plus one, the cell to the left plus one, and the diagonal cell plus zero or one depending on whether the characters match. O(m*n) time."
+ },
+ {
+  "theorem": "Bellman-Ford Shortest Paths",
+  "description": "Shortest distances from one source in a weighted directed graph that may have negative edge weights. Start with distance 0 at the source and infinity elsewhere, then relax every edge V-1 times: if dist[u] + w is less than dist[v], lower dist[v]. One more pass that still lowers a distance shows a negative cycle. O(V*E) time."
+ },
+ {
+  "theorem": "Fibonacci with Memoization",
+  "description": "Compute the n-th Fibonacci number recursively, but store each result in a memo table the first time it is computed, so every later call for the same n returns the stored value instead of recomputing it. Turns the exponential call tree of plain recursion into O(n) calls."
+ },
+ {
+  "theorem": "Longest Increasing Subsequence with Dynamic Programming",
+  "description": "The length of the longest subsequence of an array whose values strictly increase. lis[i] is the length of the longest increasing subsequence that ends at index i: it is 1 plus the largest lis[j] over earlier indices j with a smaller value. The answer is the largest lis[i]. O(n^2) time."
+ },
+ {
+  "theorem": "Floyd's Cycle Detection (Tortoise and Hare)",
+  "description": "Decide whether following next pointers from a start node runs into a cycle, using two pointers: the tortoise moves one step at a time and the hare two. If there is a cycle they meet inside it; if the hare reaches the end there is none. A second phase finds where the cycle starts. O(n) time and O(1) extra space."
+ },
+ {
+  "theorem": "Queue Using Two Stacks",
+  "description": "A first-in first-out queue built from two last-in first-out stacks: enqueue pushes onto the in-stack; dequeue pops from the out-stack, and when the out-stack is empty all items are first moved from the in-stack to the out-stack, which reverses their order. Each item is moved at most once, so operations take O(1) amortized time."
+ },
+ {
+  "theorem": "Merging Overlapping Intervals",
+  "description": "Given a list of intervals [start, end], merge all intervals that overlap. Sort the intervals by start, then scan them: if the next interval starts before or at the end of the current merged interval, extend the end to the larger of the two ends; otherwise close the current interval and start a new one. O(n log n) time for the sort."
+ },
+ {
+  "theorem": "Dutch National Flag Partition",
+  "description": "Rearrange an array of 0s, 1s and 2s in one pass so that all 0s come first, then all 1s, then all 2s. Three pointers: low (end of the 0s), mid (the element being looked at) and high (start of the 2s). A 0 is swapped to low, a 2 is swapped to high, a 1 stays. O(n) time, in place."
+ },
+ {
+  "theorem": "Lowest Common Ancestor in a Binary Search Tree",
+  "description": "The deepest node that has both of two given nodes in its subtree. In a binary search tree, start at the root: if both values are smaller than the current node go left, if both are larger go right, otherwise the current node is the lowest common ancestor. O(h) time for a tree of height h."
+ },
+ {
+  "theorem": "Rabin-Karp String Matching",
+  "description": "Find a pattern in a text by comparing hash values instead of characters. Compute the hash of the pattern and of the first window of the text, then slide the window one character at a time, updating its hash in constant time with a rolling hash (remove the leaving character, add the entering one). Only when the hashes are equal are the characters compared. Expected O(n + m) time."
+ },
+ {
+  "theorem": "Binary Exponentiation (Fast Power)",
+  "description": "Compute a to the power n with O(log n) multiplications by using the binary digits of n: repeatedly square the base and halve the exponent; whenever the current exponent is odd, multiply the result by the current base. Example: a^13 uses the bits 1101 of 13."
+ },
+ {
+  "theorem": "Kruskal's Minimum Spanning Tree",
+  "description": "Builds a minimum spanning tree of a connected weighted undirected graph by sorting the edges by weight and adding each edge in that order unless it would join two vertices that are already connected, which is tested with a union-find structure. Stops after V-1 edges. O(E log E) time for the sort."
+ },
+ {
+  "theorem": "Floyd-Warshall All-Pairs Shortest Paths",
+  "description": "Computes the shortest distance between every pair of vertices of a weighted directed graph with a distance matrix: for each intermediate vertex k in turn, dist[i][j] becomes dist[i][k] + dist[k][j] when that is shorter. Works with negative edges if there is no negative cycle. O(V^3) time."
+ },
+ {
+  "theorem": "Level Order Traversal of a Binary Tree",
+  "description": "Visits the nodes of a binary tree level by level, from left to right, using a queue: take the node at the front, record it, and add its left and right children at the back. Each node is added and removed once. O(n) time."
+ },
+ {
+  "theorem": "Deleting a Node from a Binary Search Tree",
+  "description": "Removes a key from a binary search tree while keeping the order property. A leaf is removed directly, a node with one child is replaced by that child, and a node with two children takes the value of its in-order successor (the smallest key in its right subtree), which is then deleted from there. O(h) time for height h."
+ },
+ {
+  "theorem": "Radix Sort (Least Significant Digit First)",
+  "description": "Sorts non-negative integers by processing one digit position at a time, from the ones digit upward, with a stable sort on that digit (for example counting into buckets 0 to 9). After the pass on the most significant digit the list is sorted. O(d (n + b)) time for d digits in base b."
+ },
+ {
+  "theorem": "Search in a Rotated Sorted Array",
+  "description": "Finds a target in a sorted array that was rotated at an unknown point, in O(log n) time. Like binary search it looks at the middle element; one of the two halves is always sorted, so comparing the target with that half's ends tells which half can contain it."
+ },
+ {
+  "theorem": "Majority Element with Boyer-Moore Voting",
+  "description": "Finds the element that appears more than n/2 times in one pass with O(1) extra space: keep a candidate and a count; a matching element adds one, a different one subtracts one, and when the count is zero the next element becomes the candidate. A second pass can confirm the candidate."
+ },
+ {
+  "theorem": "Min Stack with Constant-Time Minimum",
+  "description": "A stack that supports push, pop, top and getting the minimum, all in O(1) time, by keeping a second stack of minimums: push also pushes the new minimum (the smaller of the value and the current minimum), and pop removes from both stacks."
+ },
+ {
+  "theorem": "Merging Two Sorted Linked Lists",
+  "description": "Combines two sorted singly linked lists into one sorted list by walking both with two pointers and always attaching the smaller head node to the result, then attaching whatever remains of the other list. O(n + m) time and no new nodes."
+ },
+ {
+  "theorem": "Two Sum with a Hash Map",
+  "description": "Finds two indices whose values add up to a target in one pass: for each element, look up target minus the element in a hash map of values seen so far; if it is there, the pair is found, otherwise store the element with its index. O(n) expected time instead of O(n^2) for checking all pairs."
+ },
+ {
+  "theorem": "Rod Cutting with Dynamic Programming",
+  "description": "Given prices for rod pieces of each length, finds the most revenue from cutting a rod of length n. best[j] is the maximum over the first piece length i of price[i] + best[j - i], filled for j from 1 to n with best[0] = 0. O(n^2) time."
+ },
+ {
+  "theorem": "Subset Sum with Dynamic Programming",
+  "description": "Decides whether some subset of positive integers adds up exactly to a target. A boolean table can[s] records whether sum s is reachable; for each number x, sums are updated from high to low with can[s] = can[s] or can[s - x], starting from can[0] = true. O(n * target) time."
+ },
+ {
+  "theorem": "Shell Sort with Halving Gaps",
+  "description": "Sorts an array by insertion-sorting elements that are a gap apart, starting with gap n/2 and halving it until it is 1; the last pass with gap 1 is a plain insertion sort on an almost sorted array. Elements far from their place move in long jumps early on."
+ },
+ {
+  "theorem": "Quickselect for the k-th Smallest Element",
+  "description": "Finds the k-th smallest element without sorting: partition the array around a pivot, then continue only in the side that contains position k, since the pivot ends at its final sorted position. O(n) expected time, O(n^2) in the worst case."
+ },
+ {
+  "theorem": "Longest Palindromic Substring by Expanding Around Centers",
+  "description": "Finds the longest substring that reads the same forwards and backwards by trying every center (each character for odd lengths and each gap between two characters for even lengths) and expanding outward while the two ends match. O(n^2) time and O(1) extra space."
+ },
+ {
+  "theorem": "Z-Algorithm for Pattern Matching",
+  "description": "Computes the Z-array of a string, where Z[i] is the length of the longest substring starting at i that is also a prefix of the string, in O(n) by reusing a window [l, r] of an earlier match. Searching for a pattern P in a text T uses the Z-array of P + '$' + T: positions with Z equal to |P| are matches."
+ },
+ {
+  "theorem": "Largest Rectangle in a Histogram with a Stack",
+  "description": "Finds the largest rectangle that fits under a histogram of bar heights. A stack keeps indices of bars with increasing heights; when a lower bar arrives, bars are popped and each popped bar's rectangle uses the popped height and the width between the new top of the stack and the current index. O(n) time."
+ },
+ {
+  "theorem": "Cycle Detection in a Directed Graph with DFS Colors",
+  "description": "Decides whether a directed graph has a cycle with depth-first search that colors vertices white (unvisited), gray (on the current path) and black (finished). Reaching a gray vertex along an edge means a back edge, so there is a cycle. O(V + E) time."
+ },
+ {
+  "theorem": "Checking Whether a Graph Is Bipartite with BFS",
+  "description": "Decides whether the vertices of an undirected graph can be split into two sides with every edge going across. BFS colors the start vertex 0 and each neighbor the opposite color of its vertex; an edge between two vertices of the same color means the graph is not bipartite. O(V + E) time."
+ },
+ {
+  "theorem": "Counting Inversions with Merge Sort",
+  "description": "Counts the pairs i < j with a[i] > a[j] in O(n log n) by merge sort: when an element of the right half is taken before the remaining elements of the left half during a merge, it forms an inversion with each of those remaining left elements."
+ },
+ {
+  "theorem": "Height of a Binary Tree with Recursion",
+  "description": "Computes the height (the number of nodes on the longest path from the root down to a leaf) of a binary tree: an empty tree has height 0, and any other tree has height 1 + the larger of the heights of its two subtrees. Each node is visited once, O(n) time."
+ },
+ {
+  "theorem": "AVL Tree Insertion with Rotations",
+  "description": "Inserts a key into an AVL tree like into a binary search tree, then walks back up updating heights; at the first node whose two subtree heights differ by 2 it restores balance with a single rotation (left-left or right-right case) or a double rotation (left-right or right-left case). O(log n) time."
+ },
+ {
+  "theorem": "Unique Paths in a Grid with Dynamic Programming",
+  "description": "Counts the paths from the top-left to the bottom-right cell of an m x n grid moving only right or down. paths[i][j] = paths[i-1][j] + paths[i][j-1], with 1 along the first row and the first column. O(m n) time."
+ },
+ {
+  "theorem": "Sieve of Eratosthenes",
+  "description": "Lists all primes up to n: mark every number from 2 to n as possibly prime, then for each p from 2 while p * p <= n that is still marked, cross out its multiples starting at p * p. The numbers left marked are the primes. O(n log log n) time."
+ },
+ {
+  "theorem": "Middle of a Linked List with Slow and Fast Pointers",
+  "description": "Finds the middle node of a singly linked list in one pass: a slow pointer moves one node at a time and a fast pointer two nodes at a time; when the fast pointer reaches the end, the slow pointer is at the middle. O(n) time and O(1) extra space."
+ },
+ {
+  "theorem": "Bucket Sort for Numbers in a Range",
+  "description": "Sorts numbers spread evenly over a known range by putting each number into one of k buckets by its value, sorting each small bucket (for example with insertion sort) and concatenating the buckets in order. O(n + k) expected time when the numbers are spread evenly."
+ },
+ {
+  "theorem": "Lower Bound with Binary Search",
+  "description": "Finds the first index in a sorted array whose value is at least a target (where the target would be inserted), with binary search on a half-open range [lo, hi): if a[mid] < target the answer is right of mid, otherwise it is mid or to its left. O(log n) time; it also handles duplicates and targets larger than every element."
+ },
+ {
+  "theorem": "Longest Substring Without Repeating Characters",
+  "description": "Finds the length of the longest substring with all characters different using a sliding window: the right end moves forward one character at a time, and when that character is already in the window, the left end jumps just past its previous position, stored in a map from character to last index. O(n) time."
+ },
+ {
+  "theorem": "Checking Anagrams with Character Counts",
+  "description": "Decides whether two strings are anagrams (the same letters with the same counts) by counting each letter of the first string up and each letter of the second string down in one count table; they are anagrams exactly when every count ends at zero. O(n) time."
+ },
+ {
+  "theorem": "Infix to Postfix with the Shunting-Yard Algorithm",
+  "description": "Converts an infix expression like a + b * c to postfix (a b c * +) by reading tokens left to right: operands go straight to the output, operators wait on a stack and pop the operators of higher or equal precedence first, a left parenthesis is pushed and a right one pops until the matching left one. O(n) time."
+ },
+ {
+  "theorem": "Counting Islands in a Grid with Depth-First Search",
+  "description": "Counts the groups of connected land cells (1s, joined up, down, left or right) in a grid of 0s and 1s: scan the cells, and at each unvisited land cell add one island and run a depth-first search that marks every land cell of that island as visited. O(rows * columns) time."
+ },
+ {
+  "theorem": "Topological Sort with Depth-First Search",
+  "description": "Orders the vertices of a directed acyclic graph so every edge goes from an earlier to a later vertex: run depth-first search, and when a vertex finishes (all its out-neighbours are done) put it at the front of the order (or push it on a stack and reverse at the end). O(V + E) time."
+ },
+ {
+  "theorem": "Preorder and Postorder Traversal of a Binary Tree",
+  "description": "Visits every node of a binary tree recursively: preorder records a node before its left and right subtrees (root, left, right), postorder records it after both (left, right, root). Each node is visited once, O(n) time."
+ },
+ {
+  "theorem": "Matrix Chain Multiplication with Dynamic Programming",
+  "description": "Finds the cheapest order to multiply a chain of matrices A1 ... An with dimensions p0 x p1, p1 x p2, ...: cost[i][j] is the minimum over the split k of cost[i][k] + cost[k+1][j] + p(i-1) * p(k) * p(j), filled for longer and longer chains, with cost[i][i] = 0. O(n^3) time."
+ },
+ {
+  "theorem": "Minimum Path Sum in a Grid with Dynamic Programming",
+  "description": "Finds the smallest sum of cell values on a path from the top-left to the bottom-right of a grid moving only right or down: best[i][j] = grid[i][j] + min(best[i-1][j], best[i][j-1]), with the first row and column summed along the edge. O(rows * columns) time."
+ },
+ {
+  "theorem": "Greatest Common Divisor with Euclid's Algorithm",
+  "description": "Computes gcd(a, b) by repeatedly replacing the pair (a, b) with (b, a mod b) until b is 0; then a is the greatest common divisor, because every common divisor of a and b also divides a mod b. O(log min(a, b)) steps."
+ },
+ {
+  "theorem": "Balanced Parentheses with a Stack",
+  "description": "Checking whether a string of brackets ( ) [ ] { } is balanced by scanning it left to right: push every opening bracket on a stack, and for every closing bracket pop the top and check that it matches; the string is balanced if every pop matches and the stack is empty at the end. O(n) time, O(n) space."
+ },
+ {
+  "theorem": "Binary Search Tree Insertion and Search",
+  "description": "A binary search tree keeps every key in a node's left subtree smaller than the node and every key in its right subtree larger. Insert walks down from the root, going left or right by comparing keys, and adds the new key as a leaf; search follows the same path and stops when it finds the key or reaches an empty child. O(h) time, where h is the height of the tree."
+ },
+ {
+  "theorem": "Min-Heap Insertion",
+  "description": "A min-heap is a complete binary tree stored in an array, where every parent is smaller than or equal to its children; the children of index i are at 2i+1 and 2i+2. Insert puts the new key at the end of the array and sifts it up, swapping it with its parent while it is smaller than the parent. O(log n) time."
+ },
+ {
+  "theorem": "Bubble Sort",
+  "description": "Sorting an array by repeatedly sweeping it left to right and swapping every adjacent pair that is out of order, so the largest remaining element bubbles to the end of the array after each pass; it stops early when a pass makes no swap. O(n^2) time, O(1) extra space."
+ },
+ {
+  "theorem": "Kadane's Algorithm for Maximum Subarray Sum",
+  "description": "Finding the contiguous subarray with the largest sum in one left-to-right scan: keep the best sum of a subarray ending at the current index (either extend the previous one or start fresh at this element) and the best sum seen so far. Works with negative numbers. O(n) time, O(1) space."
+ },
+ {
+  "theorem": "Depth-First Search",
+  "description": "Graph traversal that goes as deep as possible along each branch before backtracking, using a stack (or recursion): visit a vertex, mark it, then visit each unvisited neighbour in turn. The visit order and the DFS tree edges depend on the neighbour order. O(V + E) time."
+ },
+ {
+  "theorem": "Selection Sort",
+  "description": "Sorting an array by growing a sorted prefix: in each pass, scan the unsorted part to find its minimum element and swap it with the first unsorted position. Always makes n-1 passes. O(n^2) comparisons, at most n-1 swaps, O(1) extra space."
+ },
+ {
+  "theorem": "Quick Sort Partition (Lomuto Scheme)",
+  "description": "The partition step of quick sort: choose the last element as the pivot, scan the array with index j while i marks the end of the region of elements smaller than the pivot; when a[j] is smaller, advance i and swap a[i] with a[j]; finally swap the pivot into position i+1, where it is in its final sorted place. O(n) time for one partition."
+ },
+ {
+  "theorem": "Counting Sort",
+  "description": "Sorting integers from a small range 0..k without comparisons: count how many times each value occurs in a count array, turn the counts into running totals (prefix sums) giving each value's final position, then place every input element into the output array, scanning from the right to keep the sort stable. O(n + k) time and space."
+ },
+ {
+  "theorem": "Reversing a Singly Linked List",
+  "description": "Reversing a singly linked list in place with three pointers prev, curr and next: save curr.next, point curr.next back to prev, then move prev and curr one node forward; when curr becomes null, prev is the new head. O(n) time, O(1) extra space."
+ },
+ {
+  "theorem": "Circular Queue with an Array",
+  "description": "A fixed-capacity FIFO queue stored in an array with a front index and a count (or rear index); enqueue writes at (front + count) mod capacity and dequeue reads at front and advances it modulo the capacity, so freed slots at the start are reused instead of shifting elements. Enqueue and dequeue are O(1); the queue is full when count equals the capacity."
+ },
+ {
+  "theorem": "Evaluating a Postfix Expression with a Stack",
+  "description": "Evaluating an expression in postfix (reverse Polish) notation such as 5 1 2 + 4 * + 3 - by scanning tokens left to right: push every number on a stack, and for every operator pop the top two numbers, apply the operator (second popped operand on the left), and push the result; the single value left on the stack is the answer. O(n) time."
+ },
+ {
+  "theorem": "Inorder Traversal of a Binary Tree",
+  "description": "Visiting every node of a binary tree in the order left subtree, node, right subtree, either recursively or iteratively with an explicit stack that holds the path of nodes whose left subtrees are being visited. For a binary search tree this outputs the keys in sorted order. O(n) time, O(h) space for the stack."
+ },
+ {
+  "theorem": "Dijkstra's Shortest Path Algorithm",
+  "description": "Finding shortest path distances from a source vertex in a graph with non-negative edge weights: start with distance 0 for the source and infinity for the rest, repeatedly pick the unvisited vertex with the smallest tentative distance (with a priority queue), mark it final, and relax each outgoing edge by updating a neighbour's distance when going through this vertex is shorter. O((V + E) log V) with a binary heap."
+ },
+ {
+  "theorem": "Topological Sort with Kahn's Algorithm",
+  "description": "Ordering the vertices of a directed acyclic graph so that every edge goes from earlier to later: compute the in-degree of every vertex, put all vertices with in-degree 0 in a queue, then repeatedly dequeue a vertex, append it to the order and decrease the in-degree of its neighbours, enqueuing any that reach 0. If some vertices are never output, the graph has a cycle. O(V + E) time."
+ },
+ {
+  "theorem": "Longest Common Subsequence",
+  "description": "Dynamic programming for the length of the longest subsequence common to two strings: fill a table where cell (i, j) holds the LCS length of the first i characters of one string and the first j of the other; if the characters match, take the diagonal cell plus 1, otherwise the larger of the cell above and the cell to the left. Trace back from the bottom-right cell to recover one LCS. O(mn) time and space."
+ },
+ {
+  "theorem": "Insertion Sort",
+  "description": "Sorting an array by growing a sorted prefix: each new element is compared with the elements to its left and moved left past every larger element until it is in place. O(n^2) comparisons in the worst case, O(n) on an already sorted array; in place and stable."
+ },
+ {
+  "theorem": "Two Pointers Pair Sum",
+  "description": "Finding two numbers in a sorted array that add up to a target, with one pointer at each end: if their sum is too small, move the left pointer right; if it is too large, move the right pointer left; stop when the sum equals the target or the pointers meet. O(n) time instead of O(n^2) for checking all pairs."
+ },
+ {
+  "theorem": "Jump Search in a Sorted Array",
+  "description": "Searches a sorted array by jumping ahead in blocks of size about sqrt(n) until the block that can hold the target is found, then scans that block one element at a time. O(sqrt(n)) comparisons."
+ },
+ {
+  "theorem": "Cocktail Shaker Sort",
+  "description": "A bubble sort that passes left to right and then right to left in turn, so large values move to the end and small values move to the front in the same round. Stops when a full round makes no swap. O(n^2) time."
+ },
+ {
+  "theorem": "Stack Using an Array",
+  "description": "A stack stored in an array with a top index: push writes at top+1, pop reads at top and moves top down, peek reads without removing. Push on a full stack is an overflow, pop on an empty stack an underflow. O(1) per operation."
+ },
+ {
+  "theorem": "Inserting into a Doubly Linked List",
+  "description": "Inserts a new node at the front, at the end, or after a given node of a doubly linked list by updating the prev and next pointers of the new node and its neighbours. O(1) per insert once the position is known."
+ },
+ {
+  "theorem": "Extract-Max from a Max-Heap",
+  "description": "Removes the largest value from an array-based max-heap: the root is replaced by the last element, the heap shrinks by one, and the new root sifts down, swapping with its larger child until the heap property holds. O(log n)."
+ },
+ {
+  "theorem": "Building a Heap from an Array in Linear Time",
+  "description": "Turns an unordered array into a min-heap by sifting down every non-leaf node, from the last parent back to the root. Most nodes are near the bottom and move little, so the total work is O(n)."
+ },
+ {
+  "theorem": "Validating a Binary Search Tree",
+  "description": "Checks whether a binary tree is a binary search tree by visiting each node with an allowed range (low, high): the node's key must lie inside it, the left child gets (low, key) and the right child (key, high). O(n)."
+ },
+ {
+  "theorem": "Diameter of a Binary Tree",
+  "description": "Finds the number of edges on the longest path between any two nodes of a binary tree. A post-order pass returns each node's height, and at every node the left height plus the right height is a candidate for the diameter. O(n)."
+ },
+ {
+  "theorem": "Inverting a Binary Tree",
+  "description": "Mirrors a binary tree by swapping the left and right child of every node, visiting the nodes recursively from the root. O(n) time."
+ },
+ {
+  "theorem": "Strongly Connected Components with Kosaraju's Algorithm",
+  "description": "Finds the strongly connected components of a directed graph: a first DFS records vertices by finish time, the edges are reversed, and a second DFS in decreasing finish time collects one component per start vertex. O(V + E)."
+ },
+ {
+  "theorem": "Longest Common Prefix of a List of Strings",
+  "description": "Finds the longest prefix shared by all strings by comparing characters column by column: position i is kept while every string has the same character there, and the scan stops at the first mismatch or at the end of the shortest string. O(total characters)."
+ },
+ {
+  "theorem": "Climbing Stairs with Dynamic Programming",
+  "description": "Counts the ways to climb n stairs taking 1 or 2 steps at a time: ways(i) = ways(i-1) + ways(i-2), with ways(0) = 1 and ways(1) = 1, filled in a table from the bottom up. O(n)."
+ },
+ {
+  "theorem": "House Robber with Dynamic Programming",
+  "description": "Chooses houses with the largest total money such that no two chosen houses are next to each other: best(i) = max(best(i-1), best(i-2) + money[i]), filled from left to right. O(n)."
+ },
+ {
+  "theorem": "Fractional Knapsack with a Greedy Choice",
+  "description": "Fills a knapsack of fixed capacity with items that can be split: items are sorted by value per unit of weight, taken whole while they fit, and the last item is taken in part. O(n log n)."
+ },
+ {
+  "theorem": "N-Queens with Backtracking",
+  "description": "Places n queens on an n by n board so that no two attack each other: queens are placed row by row, a column is tried only if it is safe from the earlier queens, and the search backtracks when a row has no safe column."
+ },
+ {
+  "theorem": "Generating All Subsets with Backtracking",
+  "description": "Lists every subset of a set by deciding for each element in turn whether to include it or not, building one subset along each path of the decision tree. 2^n subsets in total."
+ },
+ {
+  "theorem": "Tower of Hanoi with Recursion",
+  "description": "Moves n disks from one peg to another using a spare peg, never placing a larger disk on a smaller one: move n-1 disks to the spare peg, move the largest disk, then move the n-1 disks on top of it. 2^n - 1 moves."
+ },
+ {
+  "theorem": "Rotating an Array by k Steps with Reversals",
+  "description": "Rotates an array to the right by k positions in place: reverse the whole array, then reverse the first k elements, then reverse the rest. O(n) time and O(1) extra space."
+ },
+ {
+  "theorem": "Huffman Coding with a Priority Queue",
+  "description": "Builds an optimal prefix code from character frequencies: the two least frequent nodes are repeatedly taken from a min priority queue and joined under a new node with their summed frequency, until one tree is left. Left edges are 0, right edges 1."
+ }
+]

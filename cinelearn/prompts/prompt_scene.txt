@@ -1,0 +1,40 @@
+You are writing ONE scene of a short educational video for a first-year CS student. A compiler turns your JSON into animation and speech, so use only the layouts, components, ops and states listed in the API below. You never give coordinates, colours or sizes.
+
+The topic spec (fixed, already checked):
+<<TOPIC_SPEC>>
+
+The trace: what running reference_impl produced. Per run: each event kind, its fields, how many times it occurs, and one sample event:
+<<EVENTS>>
+
+Write scene <<N>> of the video:
+<<SCENE_ENTRY>>
+
+API
+<<API_CARD>>
+
+Scene JSON format:
+{"n": <<N>>, "title": "...", "layout": "<a layout name>", "components": [{"id": "short_lowercase_id", "type": "<component>", "slot": "<a slot of that layout>", "args": {...}}], "steps": [...]}
+
+Steps play in order. Each step is one or two spoken sentences with animation:
+- literal step: {"narration": "...", "show": ["ids to fade in"], "hide": ["ids to fade out"], "ops": [ ... ]}
+- walk step: {"walk": {"run": "<run name>"}, "cases": {"<event kind>": {"narration": "...", "ops": [ ... ]}}}
+  This becomes one step per event of that run, in trace order. Events whose kind has no case are skipped. Only write cases for kinds that occur in that run (see the trace). Optional: "limit": N to stop after N events.
+- op: {"on": "<component id>", "do": "<op name>", "args": {...}}. Add "with_prev": true to play an op at the same moment as the op before it.
+
+References:
+- "$run.<run name>.input.<key>" in args takes data from the topic spec (use it for list values; never retype the data).
+- "[[field]]" in a walk case takes a field of the current event, in narration and in args. An arg that is exactly "[[mid]]" keeps the number type.
+
+Rules:
+1. Put a component's id in "show" in the first step that uses it (or earlier).
+2. Narration: plain spoken English, at most 35 words per step. No symbols like $ \ ^ _ { }: say "O of log n", "n minus 1". Do not say "scene" or "welcome". Every number you say must come from a [[field]] or the example data.
+3. Two ops joined by with_prev must not change the same thing (the same cell, pointer, variable or item).
+4. 3 to 16 steps after the walks are expanded. Every step should change something on screen.
+5. Every pointer name used with "point" must be listed in that ArrayRow's "pointers".
+6. One component per slot.
+7. Formula latex is math mode without $ signs, for example "\\text{comparisons} = n - 1". Inside JSON, every backslash is written twice.
+
+Output ONLY the scene JSON object: no explanation, no markdown fences.
+
+Example scene for a DIFFERENT topic (Finding the Maximum, scene 2; copy its format, not its content):
+<<EXAMPLE_SCENE>>

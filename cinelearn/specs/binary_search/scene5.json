@@ -1,0 +1,39 @@
+{
+  "n": 5,
+  "title": "Why it takes O(log n) steps",
+  "layout": "stack",
+  "components": [
+    {"id": "arr", "type": "ArrayRow", "slot": "top", "args": {"values": "$run.worst.input.array", "show_indices": false, "pointers": ["mid"]}},
+    {"id": "eq", "type": "Formula", "slot": "bottom", "args": {"latex": "\\text{elements left} = 8"}}
+  ],
+  "steps": [
+    {"narration": "What is the worst case? Let us look for 16, which is larger than every number in the list.", "show": ["arr", "eq"]},
+    {"walk": {"run": "worst"}, "cases": {
+      "probe": {"narration": "Still in range: [[size]]. The middle value, [[value]], is smaller than [[target]], so it and everything to its left can go.",
+        "ops": [
+          {"on": "arr", "do": "focus", "args": {"lo": "[[low]]", "hi": "[[high]]"}},
+          {"on": "eq", "do": "transform_to", "args": {"latex": "\\text{elements left} = [[size]]"}, "with_prev": true},
+          {"on": "arr", "do": "point", "args": {"name": "mid", "i": "[[mid]]"}},
+          {"on": "arr", "do": "set_state", "args": {"i": "[[mid]]", "state": "compare"}, "with_prev": true}
+        ]},
+      "not_found": {"narration": "After [[comparisons]] comparisons nothing is left. That is the most binary search ever needs for a list of this size.",
+        "ops": [
+          {"on": "arr", "do": "focus", "args": {"lo": "[[low]]", "hi": "[[high]]"}},
+          {"on": "arr", "do": "remove_pointer", "args": {"name": "mid"}, "with_prev": true},
+          {"on": "eq", "do": "transform_to", "args": {"latex": "8 \\to 4 \\to 2 \\to 1: \\; 4 \\text{ comparisons}"}}
+        ]}
+    }},
+    {"narration": "Each comparison halves the range. So a list of n elements needs at most log base two of n, plus one, comparisons.",
+     "ops": [
+       {"on": "arr", "do": "set_range_state", "args": {"lo": 0, "hi": 7, "state": "default"}},
+       {"on": "eq", "do": "transform_to", "args": {"latex": "\\text{comparisons} \\le \\lfloor \\log_2 n \\rfloor + 1"}, "with_prev": true}
+     ]},
+    {"narration": "For a thousand elements that is at most 10 comparisons. For a million, at most 20.",
+     "ops": [{"on": "eq", "do": "transform_to", "args": {"latex": "n = 1000: \\le 10 \\qquad n = 10^6: \\le 20"}}]},
+    {"narration": "Linear search may need all n comparisons. Binary search needs about log n, so it runs in O of log n time.",
+     "ops": [
+       {"on": "eq", "do": "transform_to", "args": {"latex": "O(\\log n) \\;\\text{ vs }\\; O(n)"}},
+       {"on": "eq", "do": "set_state", "args": {"state": "found"}}
+     ]}
+  ]
+}

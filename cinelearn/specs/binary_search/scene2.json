@@ -1,0 +1,31 @@
+{
+  "n": 2,
+  "title": "The rules: low, high and mid",
+  "layout": "split",
+  "components": [
+    {"id": "rules", "type": "Bullets", "slot": "left", "args": {"items": [
+      "Start: low = 0, high = n - 1",
+      "mid = middle index, rounded down",
+      "a[mid] = target: found",
+      "a[mid] < target: low = mid + 1",
+      "a[mid] > target: high = mid - 1"
+    ]}},
+    {"id": "eq", "type": "Formula", "slot": "right", "args": {"latex": "\\text{mid} = \\left\\lfloor \\frac{\\text{low} + \\text{high}}{2} \\right\\rfloor"}}
+  ],
+  "steps": [
+    {"narration": "Binary search keeps two indices, low and high. They mark the part of the list where the target can still be.",
+     "show": ["rules"],
+     "ops": [{"on": "rules", "do": "reveal", "args": {"i": 0}}]},
+    {"narration": "The middle index is low plus high, divided by two and rounded down.",
+     "show": ["eq"],
+     "ops": [{"on": "rules", "do": "reveal", "args": {"i": 1}}]},
+    {"narration": "If the value at mid equals the target, we are done.",
+     "ops": [{"on": "rules", "do": "reveal", "args": {"i": 2}}]},
+    {"narration": "If it is smaller than the target, the target must be to the right, so low becomes mid plus one.",
+     "ops": [{"on": "rules", "do": "reveal", "args": {"i": 3}}]},
+    {"narration": "If it is larger, high becomes mid minus one. The plus and minus one matter: mid itself was already checked.",
+     "ops": [{"on": "rules", "do": "reveal", "args": {"i": 4}}]},
+    {"narration": "We repeat while low is at most high. Once low passes high, the range is empty and the target is not in the list.",
+     "ops": [{"on": "eq", "do": "transform_to", "args": {"latex": "\\text{low} > \\text{high} \\;\\Rightarrow\\; \\text{not found}"}}]}
+  ]
+}

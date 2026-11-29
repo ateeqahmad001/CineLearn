@@ -147,7 +147,7 @@ We made videos for 100 DSA topics (arrays, searching and sorting, stacks and que
 
 ### How the videos are graded
 
-We use the five scores from TheoremExplainAgent (TEA). An LLM judge grades every video, as in the TEA paper. It gets two things: the narration text (the subtitles for CineLearn, the `# SAY:` lines for No library) and 12 frames spread evenly over the whole video. It grades the video as a student would see it, so nothing that is only in the plan or the code earns credit.
+We use the five scores from TheoremExplainAgent (TEA). An LLM judge (Claude Opus 5.5) grades every video, as the TEA paper does with GPT-4o. It gets two things: the narration text (the subtitles for CineLearn, the `# SAY:` lines for No library) and 12 frames spread evenly over the whole video. It grades the video as a student would see it, so nothing that is only in the plan or the code earns credit.
 
 | Score | 1 means | 0.5 means | 0 means |
 |---|---|---|---|
